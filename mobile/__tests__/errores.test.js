@@ -28,7 +28,7 @@ test('no se pueden escribir tres signos seguidos', () => {
 test('sin ningún número solo se acepta el signo "-"', () => {
   render(<Calculadora />);
   pulsar('*', '+', '^');
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   pulsar('-');
   expect(screen.getByTestId('entrada')).toHaveTextContent('−');
 });
@@ -39,7 +39,7 @@ test('muestra "Operación incompleta" y después del error se puede seguir', asy
   pulsar('8', '*', '=');
   expect(await screen.findByText('Operación incompleta')).toBeTruthy();
   pulsar('+'); // no hay nada que continuar: no queda un operador suelto
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   pulsar('2');
   expect(screen.getByTestId('entrada')).toHaveTextContent('2');
 });
