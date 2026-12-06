@@ -1,10 +1,10 @@
 // Historia KAN-13: Restringir la captura a números y operadores válidos
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import Calculadora from '../src/Calculadora';
 
 const pulsar = (...teclas) =>
   teclas.forEach((t) => fireEvent.press(screen.getByTestId(`tecla-${t}`)));
-import { StyleSheet } from 'react-native';
 
 test('el teclado solo tiene dígitos, punto, operadores y botones de control', () => {
   render(<Calculadora />);
