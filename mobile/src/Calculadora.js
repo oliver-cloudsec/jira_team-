@@ -1,4 +1,4 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20, KAN-15 y KAN-19)
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20, KAN-15, KAN-19 y KAN-18)
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
@@ -147,8 +147,6 @@ export default function Calculadora({ calcular }) {
               onPress={() => pulsar(tecla)}
               style={({ pressed }) => [
                 estilos.boton, // KAN-19: los operadores ya no tienen fondo propio
-                tecla === 'AC' && estilos.ac,
-                tecla === 'borrar' && estilos.borrar,
                 tecla === '=' && estilos.igual,
                 pressed && estilos.presionado,
               ]}
@@ -174,13 +172,15 @@ const estilos = StyleSheet.create({
     minHeight: 56, // KAN-13: mínimo cómodo para el dedo (las guías piden 44 pt o más)
     margin: 6,
     borderRadius: 16,
-    backgroundColor: '#333',
+    // KAN-18: todos los botones son negros; el borde gris ayuda a ver su forma en la pantalla oscura
+    backgroundColor: '#000',
+    borderWidth: 1,
+    borderColor: '#444',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  ac: { backgroundColor: '#c0392b' },
-  borrar: { backgroundColor: '#5a5a5a' },
-  igual: { backgroundColor: '#2e9e5b', flex: 2 }, // el "=" ocupa más lugar que los otros botones de su fila
+  // KAN-18: el «=» es el único botón con color. Además ocupa más lugar que los otros de su fila.
+  igual: { backgroundColor: '#2e9e5b', borderColor: '#2e9e5b', flex: 2 },
   presionado: { opacity: 0.6 },
   textoBoton: { color: '#fff', fontSize: 32 },
 });
