@@ -4,3 +4,4 @@ node_modules/
 target/
 entregas/
 .DS_Store
+dist/

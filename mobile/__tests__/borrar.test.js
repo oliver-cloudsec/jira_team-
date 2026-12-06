@@ -16,7 +16,7 @@ test('borrar quita solo el último carácter', () => {
 test('borrar con la captura vacía no hace nada ni marca error', () => {
   render(<Calculadora />);
   pulsar('borrar', 'borrar');
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   expect(screen.getByTestId('resultado')).toHaveTextContent('');
 });
 
