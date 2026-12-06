@@ -8,5 +8,5 @@ module.exports = defineConfig([
   expoConfig,
   { ignores: ['dist/*', 'node_modules/*'] },
   // En las pruebas existen test, expect y jest sin importarlos.
-  { files: ['__tests__/**/*.js'], languageOptions: { globals: globals.jest } },
+  { files: ['__tests__/**/*.js', 'jest.setup.js'], languageOptions: { globals: globals.jest } },
 ]);
