@@ -1,4 +1,4 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16 y KAN-20)
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20 y KAN-15)
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
@@ -8,7 +8,7 @@ const FILAS = [
   ['7', '8', '9', '/'],
   ['4', '5', '6', '*'],
   ['1', '2', '3', '-'],
-  ['0', '.', '^', '+'],
+  ['.', '0', '^', '+'], // KAN-15: el 0 va en medio, debajo del 2
   ['AC', 'borrar', '='],
 ];
 
