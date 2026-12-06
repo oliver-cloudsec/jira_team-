@@ -1,7 +1,8 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20, KAN-15, KAN-19 y KAN-18)
-import { useRef, useState } from 'react';
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20, KAN-15, KAN-19, KAN-18 y KAN-22)
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
+import { borrar, guardar, leer } from './ultimaOperacion';
 
 // Los botones van en una cuadrícula: dígitos 0-9, punto decimal, operadores, AC, borrar y "=".
 const FILAS = [
@@ -55,6 +56,16 @@ export default function Calculadora({ calcular }) {
   const [cargando, setCargando] = useState(false); // KAN-11: true si el cálculo tarda más de 200 ms
   // KAN-2: cuenta los cálculos pedidos; si se pulsa AC mientras llega una respuesta, se descarta.
   const turno = useRef(0);
+  const yaPulso = useRef(false); // KAN-22: si el usuario empezó a teclear, no se pisa con lo guardado
+
+  // KAN-22: al abrir la app se muestra la última operación guardada y se puede encadenar con ella.
+  useEffect(() => {
+    leer().then((guardado) => {
+      if (!guardado || yaPulso.current) return;
+      setResultado(guardado.texto);
+      setUltimo(guardado.valor);
+    });
+  }, []);
 
   // KAN-12: al pulsar "=" se calcula, se muestra el resultado y se limpia la captura.
   async function igual() {
@@ -70,9 +81,11 @@ export default function Calculadora({ calcular }) {
         () => miTurno === turno.current && setCargando(false) // si hubo AC o un cálculo nuevo, no lo toca
       );
       if (miTurno !== turno.current) return; // KAN-2: se pulsó AC mientras esperábamos
-      setResultado(mostrar(`${operacion} = ${valor}`)); // KAN-7: también muestra − en un resultado negativo
+      const texto = mostrar(`${operacion} = ${valor}`); // KAN-7: también muestra − en un resultado negativo
+      setResultado(texto);
       setHayError(false);
       setUltimo(valor); // KAN-3: ya viene redondeado a 5 decimales, tal como se ve en pantalla
+      guardar(texto, valor); // KAN-22: reemplaza la operación guardada (los errores no se guardan)
     } catch (error) {
       if (miTurno !== turno.current) return;
       // Cualquier fallo (operación inválida, sin conexión...) se muestra sin cerrar la app.
@@ -83,6 +96,7 @@ export default function Calculadora({ calcular }) {
   }
 
   function pulsar(tecla) {
+    yaPulso.current = true;
     if (tecla === '=') return igual();
     // KAN-2: AC limpia todo de una vez. Si ya estaba vacío, no cambia nada.
     if (tecla === 'AC') {
@@ -92,6 +106,7 @@ export default function Calculadora({ calcular }) {
       setResultado('');
       setHayError(false);
       setUltimo(null);
+      borrar(); // KAN-22: C también borra la operación guardada
       return;
     }
     // KAN-14: borra solo el último carácter; si la captura está vacía, no pasa nada.
