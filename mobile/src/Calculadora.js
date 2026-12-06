@@ -1,4 +1,4 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11 y KAN-16)
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16 y KAN-20)
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
@@ -100,7 +100,7 @@ export default function Calculadora({ calcular }) {
     // un dígito o el punto empieza una operación nueva desde cero.
     if (ultimo !== null) {
       setUltimo(null);
-      setEntrada(OPERADORES.includes(tecla) ? ultimo + tecla : tecla);
+      setEntrada(OPERADORES.includes(tecla) ? ultimo + tecla : tecla === '.' ? '0.' : tecla);
       return;
     }
     // KAN-6: reglas para los operadores (ver agregarOperador)
@@ -109,9 +109,12 @@ export default function Calculadora({ calcular }) {
       return;
     }
     // KAN-1: solo se permite un punto decimal por número; si ya hay uno, se ignora el nuevo.
-    setEntrada((actual) =>
-      tecla === '.' && numeroActual(actual).includes('.') ? actual : actual + tecla
-    );
+    // KAN-20: un punto sin número antes se escribe como «0.».
+    setEntrada((actual) => {
+      if (tecla !== '.') return actual + tecla;
+      if (numeroActual(actual).includes('.')) return actual;
+      return numeroActual(actual) === '' ? actual + '0.' : actual + '.';
+    });
   }
 
   return (
@@ -119,7 +122,8 @@ export default function Calculadora({ calcular }) {
       {/* Zona de arriba: primero lo que se escribe, abajo el resultado */}
       <View style={estilos.visor}>
         <Text testID="entrada" style={estilos.entrada} numberOfLines={1} adjustsFontSizeToFit>
-          {mostrar(entrada)}
+          {/* KAN-20: sin nada capturado se ve un 0 (solo en pantalla, no se manda a calcular) */}
+          {entrada ? mostrar(entrada) : '0'}
         </Text>
         {cargando && <ActivityIndicator testID="cargando" color="#fff" accessibilityLabel="Calculando" />}
         <Text

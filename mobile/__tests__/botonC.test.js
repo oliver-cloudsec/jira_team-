@@ -23,7 +23,7 @@ test('C limpia la operación y el resultado', async () => {
   await screen.findByText('7+3 = 10');
   pulsar('2', '5');
   fireEvent.press(screen.getByText('C'));
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   expect(screen.getByTestId('resultado')).toHaveTextContent('');
 });
 

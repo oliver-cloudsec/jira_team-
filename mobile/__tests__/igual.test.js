@@ -11,7 +11,7 @@ test('al pulsar "=" muestra operación y resultado, y limpia la captura', async 
   pulsar('7', '+', '3', '=');
   expect(await screen.findByText('7+3 = 10')).toBeTruthy();
   expect(calcular).toHaveBeenCalledWith('7+3');
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
 });
 
 test('si la operación falla muestra el mensaje y la app sigue funcionando', async () => {

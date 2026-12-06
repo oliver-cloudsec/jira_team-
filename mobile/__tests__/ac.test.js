@@ -11,7 +11,7 @@ test('AC limpia la captura y el resultado', async () => {
   pulsar('7', '+', '3', '=');
   await screen.findByText('7+3 = 10');
   pulsar('5', 'AC');
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   expect(screen.getByTestId('resultado')).toHaveTextContent('');
 });
 
@@ -27,7 +27,7 @@ test('AC hace desaparecer el mensaje de error', async () => {
 test('AC con la calculadora vacía no cambia nada ni marca error', () => {
   render(<Calculadora />);
   pulsar('AC', 'AC');
-  expect(screen.getByTestId('entrada')).toHaveTextContent('');
+  expect(screen.getByTestId('entrada')).toHaveTextContent('0');
   expect(screen.getByTestId('resultado')).toHaveTextContent('');
 });
 
