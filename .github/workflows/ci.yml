@@ -1,0 +1,57 @@
+# Integración Continua: en cada push y Pull Request hacia main o develop
+# se revisa la app móvil y el backend. Si algo falla, el PR se marca en rojo.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  app:
+    name: App móvil (lint, pruebas y build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Revisar estilo y calidad (ESLint)
+        run: npm run lint
+
+      - name: Pruebas automáticas (Jest)
+        run: npx jest --ci
+
+      # Empaqueta el código de la app para Android; si no compila, falla aquí.
+      - name: Build de la app
+        run: npx expo export --platform android --output-dir dist
+
+  backend:
+    name: Backend (build y pruebas JUnit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      # verify compila, corre las pruebas de JUnit y arma el .jar
+      - name: Compilar y probar
+        run: mvn -B verify
