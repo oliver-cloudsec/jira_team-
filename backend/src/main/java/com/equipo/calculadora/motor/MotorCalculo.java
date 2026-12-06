@@ -51,9 +51,22 @@ public class MotorCalculo {
             }
         }
 
+        // Bug -2^2: la potencia va antes que el signo, así que -2^2 es -(2^2) = -4, no 4.
+        // Si la base de una potencia trae "-", la guardamos sin signo y se lo ponemos al resultado.
+        List<Boolean> conSigno = new ArrayList<>();
+        for (int i = 0; i < numeros.size(); i++) {
+            boolean base = i < operadores.size() && operadores.get(i) == '^' && numeros.get(i) < 0;
+            conSigno.add(base);
+            if (base) numeros.set(i, -numeros.get(i));
+        }
+
         // Prioridad normal: primero potencias (de derecha a izquierda), luego * y /, luego + y -.
         for (int i = operadores.size() - 1; i >= 0; i--) {
-            if (operadores.get(i) == '^') resolver(numeros, operadores, i);
+            if (operadores.get(i) == '^') {
+                resolver(numeros, operadores, i);
+                conSigno.remove(i + 1);
+                if (conSigno.get(i)) numeros.set(i, -numeros.get(i));
+            }
         }
         pasada(numeros, operadores, "*/");
         pasada(numeros, operadores, "+-");
@@ -94,7 +107,7 @@ public class MotorCalculo {
             case '/' -> a / b;
             default -> Math.pow(a, b); // '^'
         };
-        // Ejemplos: 9^9999999 se vuelve infinito; -8^0.5 no existe entre los reales (queda indefinido).
+        // Ejemplo: 9^9999999 se vuelve infinito. NaN es una protección por si una raíz de un negativo llega aquí.
         if (Double.isInfinite(r)) throw new IllegalArgumentException("El resultado es demasiado grande");
         if (Double.isNaN(r)) throw new IllegalArgumentException("Error: resultado indefinido");
         return r;
