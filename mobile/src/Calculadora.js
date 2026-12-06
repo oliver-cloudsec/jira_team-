@@ -1,4 +1,4 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6 y KAN-11)
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11 y KAN-16)
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
@@ -19,7 +19,12 @@ const SIMBOLO = { '*': '×', '/': '÷', '-': '−' };
 const mostrar = (texto) => texto.replace(/[*/-]/g, (c) => SIMBOLO[c]);
 
 // KAN-14: el botón de borrar se dibuja con el símbolo ⌫.
-const etiqueta = (tecla) => (tecla === 'borrar' ? '⌫' : mostrar(tecla));
+// KAN-16: el botón AC se ve como «C» (por dentro la tecla se sigue llamando AC).
+const ETIQUETA = { borrar: '⌫', AC: 'C' };
+const etiqueta = (tecla) => ETIQUETA[tecla] ?? mostrar(tecla);
+
+// Lo que anuncia el lector de pantalla en los botones que no son un número u operador.
+const NOMBRE = { borrar: 'Borrar último carácter', AC: 'Borrar todo' };
 
 // KAN-1: el número que se está escribiendo es lo que queda después del último operador.
 const numeroActual = (texto) => texto.split(/[+\-*/^]/).pop();
@@ -134,7 +139,7 @@ export default function Calculadora({ calcular }) {
               key={tecla}
               testID={`tecla-${tecla}`}
               accessibilityRole="button"
-              accessibilityLabel={tecla === 'borrar' ? 'Borrar último carácter' : mostrar(tecla)}
+              accessibilityLabel={NOMBRE[tecla] ?? mostrar(tecla)}
               onPress={() => pulsar(tecla)}
               style={({ pressed }) => [
                 estilos.boton,
