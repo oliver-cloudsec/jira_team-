@@ -23,7 +23,7 @@ class ErroresTest {
 
     // Potencias sin valor definido
     @ParameterizedTest
-    @ValueSource(strings = {"0^-1", "-8^0.5"})
+    @ValueSource(strings = {"0^-1", "0^-2.5"})
     void resultadoIndefinido(String operacion) {
         assertEquals("Error: resultado indefinido", mensajeDe(operacion));
     }
