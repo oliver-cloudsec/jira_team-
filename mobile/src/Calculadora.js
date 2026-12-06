@@ -1,4 +1,4 @@
-// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20 y KAN-15)
+// Historia KAN-4: Interfaz de la calculadora (también KAN-1, KAN-12, KAN-13, KAN-14, KAN-2, KAN-3, KAN-7, KAN-6, KAN-11, KAN-16, KAN-20, KAN-15 y KAN-19)
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { conIndicador } from './conIndicador';
@@ -146,8 +146,7 @@ export default function Calculadora({ calcular }) {
               accessibilityLabel={NOMBRE[tecla] ?? mostrar(tecla)}
               onPress={() => pulsar(tecla)}
               style={({ pressed }) => [
-                estilos.boton,
-                OPERADORES.includes(tecla) && estilos.operador,
+                estilos.boton, // KAN-19: los operadores ya no tienen fondo propio
                 tecla === 'AC' && estilos.ac,
                 tecla === 'borrar' && estilos.borrar,
                 tecla === '=' && estilos.igual,
@@ -179,7 +178,6 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  operador: { backgroundColor: '#f09a37' },
   ac: { backgroundColor: '#c0392b' },
   borrar: { backgroundColor: '#5a5a5a' },
   igual: { backgroundColor: '#2e9e5b', flex: 2 }, // el "=" ocupa más lugar que los otros botones de su fila
